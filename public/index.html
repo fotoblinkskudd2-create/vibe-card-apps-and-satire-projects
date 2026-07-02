@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎴 Vibe Card Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎴 Vibe Card Generator</h1>
+      <p class="subtitle">Multi-System Input Fetcher for Satirical Card Generation</p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <h2>Generate Your Satire Card</h2>
+        <form id="cardForm">
+          <div class="form-group">
+            <label for="userInput">Enter your input:</label>
+            <input
+              type="text"
+              id="userInput"
+              placeholder="Try: 'AI', 'Bitcoin', 'Weather', 'Your startup idea'..."
+              required
+            />
+          </div>
+          <button type="submit" id="generateBtn" class="btn-primary">
+            ✨ Generate Card
+          </button>
+        </form>
+      </section>
+
+      <section class="systems-info">
+        <h3>🔗 Connected Systems</h3>
+        <div id="systemsList" class="systems-grid"></div>
+      </section>
+
+      <section class="cards-section">
+        <h2>Generated Cards</h2>
+        <div id="cardsContainer" class="cards-container">
+          <p class="empty-state">No cards generated yet. Try entering an input above!</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with sarcasm and multiple APIs ⚡</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
