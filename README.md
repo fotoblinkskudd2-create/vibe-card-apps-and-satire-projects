@@ -2,6 +2,10 @@
 
 **Multi-System Input Fetcher for Satirical Card Generation**
 
+> 💡 Nye idéer og prototyper utvikles etter metoden i
+> [PROTOTYPERAMMEVERK.md](PROTOTYPERAMMEVERK.md) og dokumenteres i
+> [`ideer/`](ideer/) — start med [`ideer/TEMPLATE.md`](ideer/TEMPLATE.md).
+
 Generate hilarious, satirical cards by combining data from four different mock systems: Weather, News, Crypto, and Jokes.
 
 ## 🎯 Features
