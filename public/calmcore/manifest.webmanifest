@@ -1,0 +1,26 @@
+{
+  "name": "CalmCore",
+  "short_name": "CalmCore",
+  "description": "Din rolige lomme-app for pust, humør og journal. Trygg, varm og støttende – uten reklame.",
+  "lang": "no",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef6f3",
+  "theme_color": "#7fb8a4",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

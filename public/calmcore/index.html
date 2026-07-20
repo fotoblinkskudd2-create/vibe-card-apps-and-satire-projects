@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#7fb8a4">
+  <meta name="description" content="CalmCore – din rolige lomme-app for pust, humør og journal.">
+  <title>CalmCore</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <h1>CalmCore</h1>
+    </div>
+    <button id="themeToggle" class="icon-btn" aria-label="Bytt mellom lyst og mørkt tema" title="Lys/mørk modus">🌙</button>
+  </header>
+
+  <main id="app">
+
+    <!-- ============ SIDE 1: HJEM ============ -->
+    <section id="page-home" class="page active" aria-label="Hjem">
+      <div class="card greeting-card">
+        <h2 id="greeting">Hei 💚</h2>
+        <p class="muted" id="todayDate"></p>
+      </div>
+
+      <div class="card">
+        <h3>Hvordan har du det i dag?</h3>
+        <div class="mood-wrap">
+          <span class="mood-emoji" id="moodEmoji" aria-hidden="true">🙂</span>
+          <input type="range" id="moodSlider" min="1" max="10" value="5"
+                 aria-label="Dagens humør fra 1 til 10">
+          <div class="mood-scale muted"><span>1</span><span>10</span></div>
+          <p class="mood-label" id="moodLabel">5 – Helt ok</p>
+          <button id="saveMood" class="btn primary">Lagre dagens humør</button>
+          <p class="tiny muted" id="moodSavedMsg" role="status"></p>
+        </div>
+      </div>
+
+      <div class="card affirmation-card">
+        <h3>Dagens affirmasjon</h3>
+        <p class="affirmation" id="affirmationText">…</p>
+        <button id="newAffirmation" class="btn ghost">Gi meg en ny 🌱</button>
+      </div>
+
+      <div class="card">
+        <h3>Snarveier</h3>
+        <div class="shortcut-grid">
+          <button class="shortcut" data-goto="breathe">🫁<span>Pust</span></button>
+          <button class="shortcut" data-goto="journal">📓<span>Journal</span></button>
+          <button class="shortcut" data-goto="support">💬<span>Støtte</span></button>
+        </div>
+      </div>
+
+      <div class="card" id="moodHistoryCard">
+        <h3>Din siste uke</h3>
+        <div id="moodHistory" class="mood-history" aria-label="Humørhistorikk"></div>
+      </div>
+    </section>
+
+    <!-- ============ SIDE 2: BREATHE ============ -->
+    <section id="page-breathe" class="page" aria-label="Pust">
+      <div class="card">
+        <h2>Pust med meg 🫁</h2>
+        <p class="muted">Velg en øvelse. Følg sirkelen – den viser deg når du skal puste inn, holde og puste ut.</p>
+        <div class="exercise-picker" role="tablist">
+          <button class="exercise-btn active" data-exercise="147" role="tab">1-4-7<span>Rolig start</span></button>
+          <button class="exercise-btn" data-exercise="478" role="tab">4-7-8<span>For søvn og ro</span></button>
+          <button class="exercise-btn" data-exercise="box" role="tab">Box<span>4-4-4-4 fokus</span></button>
+        </div>
+      </div>
+
+      <div class="card breathe-stage">
+        <div class="breath-circle-wrap">
+          <div id="breathCircle" class="breath-circle">
+            <span id="breathPhase">Klar?</span>
+            <span id="breathCount" class="breath-count"></span>
+          </div>
+        </div>
+        <p id="breathInfo" class="muted center">Trykk start når du er klar. Ingen prestasjon – bare pust.</p>
+        <div class="breathe-controls">
+          <button id="breathStart" class="btn primary">Start</button>
+          <button id="breathStop" class="btn ghost" disabled>Stopp</button>
+        </div>
+        <p class="tiny muted center" id="cycleInfo"></p>
+      </div>
+    </section>
+
+    <!-- ============ SIDE 3: JOURNAL ============ -->
+    <section id="page-journal" class="page" aria-label="Journal">
+      <div class="card">
+        <h2>Journal 📓</h2>
+        <p class="muted">Skriv fritt. Alt lagres kun lokalt på din enhet.</p>
+        <div class="journal-prompt">
+          <p id="journalQuestion" class="prompt-text">…</p>
+          <button id="newQuestion" class="btn ghost small">Nytt spørsmål 🔄</button>
+        </div>
+        <textarea id="journalText" rows="6" placeholder="Skriv tankene dine her… ingen filter, ingen dømming."></textarea>
+        <button id="journalSubmit" class="btn primary">Del med CalmClaw 💚</button>
+      </div>
+
+      <div class="card hidden" id="journalReplyCard">
+        <div class="agent-header"><span class="agent-avatar">🦀</span><strong>CalmClaw</strong></div>
+        <p id="journalReply" class="agent-reply"></p>
+      </div>
+
+      <div class="card">
+        <h3>Tidligere notater</h3>
+        <div id="journalHistory" class="journal-history">
+          <p class="muted tiny">Ingen notater ennå – det første er alltid det vanskeligste 💛</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIDE 4: SUPPORT ============ -->
+    <section id="page-support" class="page" aria-label="Støtte">
+      <div class="card chat-card">
+        <div class="agent-header">
+          <span class="agent-avatar big">🦀</span>
+          <div>
+            <strong>CalmClaw</strong>
+            <p class="tiny muted" id="chatStatus">Her for deg – alltid</p>
+          </div>
+        </div>
+        <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+        <form id="chatForm" class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Skriv til CalmClaw…" autocomplete="off"
+                 aria-label="Melding til CalmClaw">
+          <button type="submit" class="btn primary round" aria-label="Send">➤</button>
+        </form>
+        <details class="settings-details">
+          <summary class="tiny muted">⚙️ Koble til OpenClaw (valgfritt)</summary>
+          <label class="tiny muted" for="agentEndpoint">OpenClaw-endepunkt (URL). Uten dette svarer den innebygde CalmClaw lokalt.</label>
+          <input type="url" id="agentEndpoint" placeholder="https://din-openclaw-instans/api/chat">
+          <button id="saveEndpoint" class="btn ghost small">Lagre</button>
+        </details>
+      </div>
+      <div class="card">
+        <p class="tiny muted">CalmCore er en støtte i hverdagen, ikke helsehjelp. Har du det veldig vanskelig, ring Mental Helse på 116 123 (døgnåpent, gratis).</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Hovedmeny">
+    <button class="nav-btn active" data-goto="home">🏠<span>Hjem</span></button>
+    <button class="nav-btn" data-goto="breathe">🫁<span>Pust</span></button>
+    <button class="nav-btn" data-goto="journal">📓<span>Journal</span></button>
+    <button class="nav-btn" data-goto="support">💬<span>Støtte</span></button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

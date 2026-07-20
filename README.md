@@ -4,6 +4,19 @@
 
 Generate hilarious, satirical cards by combining data from four different mock systems: Weather, News, Crypto, and Jokes.
 
+## 🧘 CalmCore (nytt!)
+
+En rolig, minimalistisk stress-app (PWA) med fire sider – Hjem (mood-slider + affirmasjoner), Pust (1-4-7, 4-7-8 og box breathing med animasjon), Journal (med varm respons fra CalmClaw) og Støtte (chat). Dark/light-modus, all data lagres lokalt, fungerer offline.
+
+- Kode: [`public/calmcore/`](public/calmcore/)
+- Kjør: `npm run dev` og åpne `http://localhost:3000/calmcore/`
+- Deploy: mappen er ren statisk HTML/CSS/JS og kan legges rett på Netlify, Vercel, GitHub Pages e.l.
+- Valgfritt: koble chat/journal mot et ekte OpenClaw-endepunkt under «⚙️ Koble til OpenClaw» på Støtte-siden.
+
+## 🦀 OpenClaw-prompter
+
+Ferdige multi-agent-prompter (KlimaGuard Swarm, PowerSovereign Claw, VitalLegacy AI, GeoShield Intelligence, ResilientHub) ligger i [`openclaw-prompts/`](openclaw-prompts/), inkludert et Notion-klart samledokument: [`openclaw-prompts/mine-prototyper-uke-29.md`](openclaw-prompts/mine-prototyper-uke-29.md).
+
 ## 🎯 Features
 
 - **Multi-System Integration**: Fetches data from 4 concurrent systems
