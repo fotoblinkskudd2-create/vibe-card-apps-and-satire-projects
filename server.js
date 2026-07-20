@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { fetchFromMultipleSystems, generateCard } from './lib/cardGenerator.js';
+import { generateSmartShuffle } from './lib/smartShuffle.js';
 
 const app = express();
 const PORT = 3000;
@@ -36,6 +37,24 @@ app.post('/api/card', async (req, res) => {
   }
 });
 
+// Smart Shuffle: weave sponsored content into the user's heartfelt text
+app.post('/api/shuffle', async (req, res) => {
+  try {
+    const { input } = req.body;
+
+    if (!input || input.trim().length === 0) {
+      return res.status(400).json({ error: 'Input is required' });
+    }
+
+    const shuffled = await generateSmartShuffle(input.trim());
+
+    res.json(shuffled);
+  } catch (error) {
+    console.error('Error generating smart shuffle:', error);
+    res.status(500).json({ error: 'Failed to generate smart shuffle' });
+  }
+});
+
 // Get available systems info
 app.get('/api/systems', (req, res) => {
   res.json({
@@ -43,7 +62,8 @@ app.get('/api/systems', (req, res) => {
       { name: 'weather', description: 'Global weather data simulator' },
       { name: 'news', description: 'News feed simulator' },
       { name: 'crypto', description: 'Cryptocurrency price simulator' },
-      { name: 'jokes', description: 'Joke generator from local database' }
+      { name: 'jokes', description: 'Joke generator from local database' },
+      { name: 'smartShuffle', description: 'Weaves sponsored content into anything you hold dear' }
     ]
   });
 });

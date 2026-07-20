@@ -73,6 +73,48 @@ Generates a satirical card based on user input.
 }
 ```
 
+### `POST /api/shuffle`
+Smart Shuffle™: weaves sponsored content into any heartfelt text you provide.
+Because nothing you feel should go unmonetized.
+
+**Request:**
+```json
+{
+  "input": "I paint with blood and sweat. Art is not a product."
+}
+```
+
+**Response:**
+```json
+{
+  "id": 1234567890,
+  "input": "I paint with blood and sweat. Art is not a product.",
+  "segments": [
+    { "type": "original", "text": "I paint with blood and sweat." },
+    { "type": "original", "text": "Art is not a product." },
+    {
+      "type": "ad",
+      "text": "Your inner monologue will resume after these messages.",
+      "sponsor": "VibeCommerce™ — the platform that keeps your rebellion scalable"
+    }
+  ],
+  "stats": {
+    "originalSentences": 2,
+    "adsWoven": 1,
+    "authenticityScore": "31% you, 69% sponsors"
+  },
+  "premium": {
+    "pitch": "Go Premium and we'll remove these ads. New ads sold separately.",
+    "price": "$14.23/mo"
+  },
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "sources": {
+    "ads": "SmartShuffle™ Ad Network",
+    "premium": "SmartShuffle™ Premium Desk"
+  }
+}
+```
+
 ### `GET /api/systems`
 Returns information about all connected systems.
 
@@ -126,6 +168,12 @@ Health check endpoint.
 - Joke categories
 - Meta-humor support
 
+### Smart Shuffle™ System
+- Splits your text into sentences and weaves an ad break after every couple of them
+- Sponsored interruptions from a rotating cast of fake brands
+- Authenticity score tracking how much of your message is still yours
+- Premium upsell that removes nothing
+
 ## 🔧 Development
 
 ### Project Structure
@@ -134,6 +182,7 @@ vibe-card-apps-and-satire-projects/
 ├── server.js                    # Main server
 ├── lib/
 │   ├── cardGenerator.js        # Card generation logic
+│   ├── smartShuffle.js         # Smart Shuffle™ ad-weaving logic
 │   ├── systemFetchers.js       # System fetch functions
 │   └── databases.js            # Mock data
 ├── public/
