@@ -228,6 +228,83 @@ input[type="text"]:focus {
   content: "🔗";
 }
 
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.stat-chip {
+  background: #f0f0f5;
+  color: #555;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.stat-chip.rarity-legendary { background: #fff3d6; color: #b8860b; }
+.stat-chip.rarity-epic { background: #f0e6ff; color: #7b2fbf; }
+.stat-chip.rarity-rare { background: #e0f0ff; color: #1e6fc4; }
+.stat-chip.rarity-common { background: #f0f0f0; color: #666; }
+
+.rarity-border-legendary { border-color: #f0c040; }
+.rarity-border-legendary:hover { border-color: #d4a017; box-shadow: 0 5px 20px rgba(240, 192, 64, 0.35); }
+.rarity-border-epic { border-color: #b47aff; }
+.rarity-border-epic:hover { border-color: #7b2fbf; box-shadow: 0 5px 20px rgba(123, 47, 191, 0.25); }
+.rarity-border-rare { border-color: #7ab8ff; }
+.rarity-border-rare:hover { border-color: #1e6fc4; box-shadow: 0 5px 20px rgba(30, 111, 196, 0.25); }
+
+.card-category {
+  display: inline-block;
+  background: #e8e8f5;
+  color: #555;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.8em;
+  margin-left: 6px;
+  letter-spacing: 0;
+  text-transform: lowercase;
+}
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-icon {
+  background: #f0f0f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8em;
+  cursor: pointer;
+  color: #555;
+  transition: background 0.2s;
+}
+
+.btn-icon:hover {
+  background: #e4e4f0;
+}
+
+.card-degraded {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 6px;
+  color: #8d6e00;
+  font-size: 0.85em;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
 .loading {
   display: inline-block;
   width: 20px;

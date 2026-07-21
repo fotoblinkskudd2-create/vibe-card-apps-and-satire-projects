@@ -2,34 +2,39 @@
 
 **Multi-System Input Fetcher for Satirical Card Generation**
 
-Generate hilarious, satirical cards by combining data from four different mock systems: Weather, News, Crypto, and Jokes.
+Generate hilarious, satirical cards by combining data from four different mock systems: Weather, News, Crypto, and Jokes — now with input intelligence, a rarity system, and persistent card storage.
 
 ## 🎯 Features
 
-- **Multi-System Integration**: Fetches data from 4 concurrent systems
-- **Satirical Card Generation**: Creates random cards combining data from all sources
-- **Real-time Processing**: Async/await pattern for non-blocking operations
-- **Interactive Web UI**: Beautiful, responsive frontend built with vanilla JS
-- **System Info Dashboard**: View all connected systems and their descriptions
+- **Multi-System Integration**: Fetches data from 4 concurrent systems with per-system fallbacks — one system failing never sinks the card
+- **Input Intelligence**: Every input is analyzed for category (crypto/tech/weather/finance/existential), intensity, and given a deterministic seed so satire matches what you typed
+- **Rarity System**: Cards roll common 🎴, rare 💠, epic 🔮, or legendary 🌟
+- **Persistent Storage**: Cards survive restarts via a JSON-file-backed store with capped size
+- **Rate Limiting**: Sliding-window limiter protects the API (30 req/min per client by default)
+- **Interactive Web UI**: History, live stats, rarity styling, copy and delete actions
+- **Zero-dependency test suite**: 27 tests on `node:test`
 
 ## 🏗️ Architecture
 
 ### Backend (Node.js/Express)
-- `server.js` - Main Express server with API endpoints
-- `lib/cardGenerator.js` - Card generation logic
-- `lib/systemFetchers.js` - Fetchers for each system
-- `lib/databases.js` - Mock data for all systems
+- `server.js` — Express app factory + entrypoint
+- `lib/cardGenerator.js` — resilient multi-system fetch + rarity-based card generation
+- `lib/analyzer.js` — input analysis: category detection, intensity, seeded RNG
+- `lib/systemFetchers.js` — input-aware fetchers for each system
+- `lib/databases.js` — mock data, category content, offline fallbacks
+- `lib/store.js` — JSON-file-backed card store with serialized writes
+- `lib/rateLimiter.js` — sliding-window in-memory rate limiter
+- `lib/config.js` — env-driven configuration
 
 ### Frontend (HTML/CSS/JS)
-- `public/index.html` - Main UI
-- `public/style.css` - Responsive styling
-- `public/app.js` - Client-side logic
+- `public/index.html` — Main UI
+- `public/style.css` — Responsive styling incl. rarity themes
+- `public/app.js` — Client-side logic: history, stats, card actions
 
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 16+ (with ES modules support)
-- npm or yarn
+- Node.js 18+ (ES modules + global fetch)
 
 ### Installation
 
@@ -43,27 +48,42 @@ npm install
 npm run dev
 ```
 
-The server will start on `http://localhost:3000`
+The server starts on `http://localhost:3000` (override with `PORT`).
+
+### Running Tests
+
+```bash
+npm test
+```
+
+### Configuration (environment variables)
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `3000` | HTTP port |
+| `HOST` | `0.0.0.0` | Bind address |
+| `DATA_DIR` | `./data` | Where cards are persisted |
+| `RATE_LIMIT_MAX` | `30` | Max API requests per minute per client |
 
 ## 📡 API Endpoints
 
 ### `POST /api/card`
-Generates a satirical card based on user input.
+Generates a satirical card and persists it. Input is required, max 200 characters.
 
-**Request:**
+**Request:** `{ "input": "Your input text here" }`
+
+**Response (201):**
 ```json
 {
-  "input": "Your input text here"
-}
-```
-
-**Response:**
-```json
-{
-  "id": 1234567890,
-  "input": "Your input text here",
-  "card": "Generated satirical text combining all systems...",
-  "timestamp": "2024-01-15T10:30:00.000Z",
+  "id": "7c12a0a1-f00c-4b44-99c3-8fc7511a4469",
+  "input": "Bitcoin AI startup",
+  "card": "🚀 Product launch: \"Bitcoin AI startup\" 2.0 — ...",
+  "rarity": "common",
+  "rarityEmoji": "🎴",
+  "category": "tech",
+  "intensity": 0.1,
+  "degraded": [],
+  "timestamp": "2026-07-21T13:25:33.529Z",
   "sources": {
     "weather": "WeatherVibe™ API",
     "news": "NewsBlitz™ Feed",
@@ -73,93 +93,82 @@ Generates a satirical card based on user input.
 }
 ```
 
+### `GET /api/cards?limit=50&offset=0`
+Returns persisted card history, newest first: `{ "cards": [...], "total": 12 }`
+
+### `DELETE /api/cards/:id`
+Deletes a card. `204` on success, `404` if unknown.
+
+### `GET /api/stats`
+Collection aggregates: totals, counts by rarity and category, newest/oldest timestamps.
+
+### `GET /api/analyze?input=...`
+Previews how an input will be analyzed (category, intensity, word count) without generating a card.
+
 ### `GET /api/systems`
 Returns information about all connected systems.
 
-**Response:**
-```json
-{
-  "systems": [
-    {
-      "name": "weather",
-      "description": "Global weather data simulator"
-    },
-    // ... more systems
-  ]
-}
-```
-
 ### `GET /api/health`
-Health check endpoint.
+Health check with uptime and stored-card count.
 
 ## 🎨 How It Works
 
 1. **User Input**: User enters text in the web UI
-2. **Multi-System Fetch**: 
-   - Weather System fetches location/condition/vibe
-   - News System fetches headline/sentiment
-   - Crypto System fetches symbol/trend/level
-   - Joke System fetches setup/punchline
-3. **Concurrent Execution**: All 4 systems are queried in parallel using `Promise.all()`
-4. **Card Generation**: A random satire template is selected and populated with fetched data
-5. **Display**: Card is rendered in the UI with all source information
-
-## 📊 System Details
-
-### Weather System
-- Random conditions and vibes
-- Mock location data based on input
-- Forecasts
-
-### News System
-- Headline generator using input keywords
-- Sentiment analysis (simulated)
-- Trend tracking
-
-### Crypto System
-- Random cryptocurrency symbols
-- Hype levels
-- Market trends
-
-### Joke System
-- Setup and punchline database
-- Joke categories
-- Meta-humor support
+2. **Analysis**: Input is hashed to a deterministic seed; category and intensity are detected
+3. **Multi-System Fetch**: All 4 systems are queried in parallel with `Promise.allSettled()` — a failing system is replaced by its offline fallback and reported in `degraded`
+4. **Card Generation**: Templates are pooled (category-matched templates get double weight), one is picked with the seeded RNG, and a rarity is rolled
+5. **Persistence**: The card is saved to the JSON store (capped at 500 cards)
+6. **Display**: Card renders in the UI with rarity styling, sources, and actions
 
 ## 🔧 Development
 
 ### Project Structure
 ```
 vibe-card-apps-and-satire-projects/
-├── server.js                    # Main server
+├── server.js                    # App factory + entrypoint
 ├── lib/
-│   ├── cardGenerator.js        # Card generation logic
+│   ├── analyzer.js             # Input intelligence
+│   ├── cardGenerator.js        # Fetch orchestration + generation
 │   ├── systemFetchers.js       # System fetch functions
-│   └── databases.js            # Mock data
+│   ├── databases.js            # Mock data + fallbacks
+│   ├── store.js                # Persistent card store
+│   ├── rateLimiter.js          # Rate limiting middleware
+│   └── config.js               # Configuration
 ├── public/
 │   ├── index.html              # Frontend
 │   ├── style.css               # Styling
 │   └── app.js                  # Client logic
+├── test/                        # node:test suite
+│   ├── analyzer.test.js
+│   ├── cardGenerator.test.js
+│   ├── store.test.js
+│   ├── rateLimiter.test.js
+│   └── api.test.js
 ├── package.json
 └── README.md
 ```
 
 ### Adding New Systems
 
-1. Add data to `lib/databases.js`
-2. Create fetcher function in `lib/systemFetchers.js`
-3. Update `fetchFromMultipleSystems()` in `lib/cardGenerator.js`
-4. Add satire template in `generateCard()` function
-5. List system in `server.js` `/api/systems` endpoint
+1. Add data (and an offline fallback) to `lib/databases.js`
+2. Create a fetcher function in `lib/systemFetchers.js`
+3. Add the system to `SYSTEMS` and the `Promise.allSettled` list in `lib/cardGenerator.js`
+4. Add satire templates in `buildTemplates()`
+5. List the system in `server.js` `/api/systems`
+
+### Adding New Categories
+
+1. Add keywords to `CATEGORY_KEYWORDS` in `lib/analyzer.js`
+2. Add category headlines in `lib/databases.js` and templates in `lib/cardGenerator.js`
 
 ## 🎭 Example Outputs
 
 ```
-"AI" spotted in JavaScript! Weather there is sunny with a chance of chaos. Coincidence? I think not.
+🚀 Product launch: "Bitcoin AI startup" 2.0 — now with cloudy with a 100% chance of confusion. Early reviews: "cautiously optimistic". Roadmap: things will happen.
 
-BREAKING: "Bitcoin" trends on news. Markets react: DOGE TO THE MOON 🚀. Experts baffled.
+📉 "DOGE" analysis complete: HODL at $69420, hype level "maximum FOMO". Recommendation: TO THE MOON 🚀. Not financial advice. Definitely not.
 
-URGENT: "Startup" detected. Current vibe: aggressively optimistic. News headline: "Breaking: 'Startup' Found to Be the Solution to Everything". The simulation is accelerating.
+🕳️ Deep thought: "the meaning of life". The universe responds with chaotic neutral. Forecast: probability remains constant at 50/50.
 ```
 
 ## 📝 License
