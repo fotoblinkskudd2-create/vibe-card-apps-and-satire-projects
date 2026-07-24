@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { fetchFromMultipleSystems, generateCard } from './lib/cardGenerator.js';
+import { generateLegoTask } from './lib/legoTaskGenerator.js';
 
 const app = express();
 const PORT = 3000;
@@ -33,6 +34,17 @@ app.post('/api/card', async (req, res) => {
   } catch (error) {
     console.error('Error generating card:', error);
     res.status(500).json({ error: 'Failed to generate card' });
+  }
+});
+
+// Generate a LEGO build task
+app.post('/api/lego-task', (req, res) => {
+  try {
+    const { difficulty, theme } = req.body || {};
+    const task = generateLegoTask({ difficulty, theme });
+    res.json(task);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
   }
 });
 

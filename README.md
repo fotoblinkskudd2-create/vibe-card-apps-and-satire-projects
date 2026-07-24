@@ -89,6 +89,20 @@ Returns information about all connected systems.
 }
 ```
 
+### `POST /api/lego-task`
+Generates a LEGO build challenge (theme, time limit, brick budget, constraints, twist, scoring).
+See [docs/LEGO-BYGGEOPPGAVE.md](docs/LEGO-BYGGEOPPGAVE.md) for the full concept and roadmap.
+
+**Request:**
+```json
+{
+  "difficulty": "lett | middels | vanskeleg",
+  "theme": "optional custom theme"
+}
+```
+
+The UI for this lives at `/lego.html`.
+
 ### `GET /api/health`
 Health check endpoint.
 

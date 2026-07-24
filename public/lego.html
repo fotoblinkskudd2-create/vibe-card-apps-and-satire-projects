@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧱 LEGO Byggeoppgåve-generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧱 LEGO Byggeoppgåve-generator</h1>
+      <p class="subtitle">Få ei tilfeldig byggeutfordring med tema, reglar og vri</p>
+      <p><a href="index.html">← Tilbake til Vibe Cards</a></p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <h2>Lag ei ny oppgåve</h2>
+        <form id="legoForm">
+          <div class="form-group">
+            <label for="theme">Eige tema (valfritt):</label>
+            <input
+              type="text"
+              id="theme"
+              placeholder="T.d. 'ein drage', 'ei mars-base'... eller la stå tomt for tilfeldig"
+            />
+          </div>
+          <div class="form-group">
+            <label for="difficulty">Vanskegrad:</label>
+            <select id="difficulty">
+              <option value="lett">Lett (10 min, 20 klossar)</option>
+              <option value="middels" selected>Middels (15 min, 40 klossar)</option>
+              <option value="vanskeleg">Vanskeleg (20 min, 60 klossar)</option>
+            </select>
+          </div>
+          <button type="submit" id="generateBtn" class="btn-primary">
+            🎲 Generer oppgåve
+          </button>
+        </form>
+      </section>
+
+      <section class="cards-section">
+        <h2>Oppgåver</h2>
+        <div id="tasksContainer" class="cards-container">
+          <p class="empty-state">Ingen oppgåver enno. Trykk på knappen over!</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Bygd med klossar og fantasi 🧱</p>
+    </footer>
+  </div>
+
+  <script src="lego.js"></script>
+</body>
+</html>
