@@ -1,0 +1,834 @@
+<title>SVALE — designskisse</title>
+
+<style>
+  :root {
+    --paper:      #F1F3EF;
+    --surface:    #FAFBF8;
+    --surface-2:  #E7EBE6;
+    --ink:        #16211D;
+    --ink-soft:   #4C5A54;
+    --ink-faint:  #7B8983;
+    --rule:       #D2DAD5;
+    --uv:         #4A3EA8;
+    --uv-wash:    #4A3EA814;
+    --fresh:      #2C7A57;
+    --soon:       #A8700F;
+    --now:        #A83A2C;
+    --glass:      #CBD9DA;
+
+    --display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+
+    --measure: 64ch;
+    --pad: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:     #0F1513;
+      --surface:   #161F1C;
+      --surface-2: #1D2825;
+      --ink:       #E4EAE6;
+      --ink-soft:  #98A69F;
+      --ink-faint: #6C7B75;
+      --rule:      #2A3733;
+      --uv:        #A79AF5;
+      --uv-wash:   #A79AF51F;
+      --fresh:     #55B889;
+      --soon:      #D9A038;
+      --now:       #E0705E;
+      --glass:     #33474A;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper:     #0F1513;
+    --surface:   #161F1C;
+    --surface-2: #1D2825;
+    --ink:       #E4EAE6;
+    --ink-soft:  #98A69F;
+    --ink-faint: #6C7B75;
+    --rule:      #2A3733;
+    --uv:        #A79AF5;
+    --uv-wash:   #A79AF51F;
+    --fresh:     #55B889;
+    --soon:      #D9A038;
+    --now:       #E0705E;
+    --glass:     #33474A;
+  }
+
+  :root[data-theme="light"] {
+    --paper:     #F1F3EF;
+    --surface:   #FAFBF8;
+    --surface-2: #E7EBE6;
+    --ink:       #16211D;
+    --ink-soft:  #4C5A54;
+    --ink-faint: #7B8983;
+    --rule:      #D2DAD5;
+    --uv:        #4A3EA8;
+    --uv-wash:   #4A3EA814;
+    --fresh:     #2C7A57;
+    --soon:      #A8700F;
+    --now:       #A83A2C;
+    --glass:     #CBD9DA;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: var(--pad); }
+
+  /* ── masthead ─────────────────────────────────────────────── */
+  .masthead {
+    padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--rule);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin: 0 0 1.4rem;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(3.2rem, 13vw, 8.5rem);
+    letter-spacing: -0.045em;
+    line-height: 0.86;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 .uv { color: var(--uv); }
+  .thesis {
+    max-width: var(--measure);
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: var(--ink-soft);
+    margin: 1.6rem 0 0;
+    text-wrap: pretty;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: clamp(2rem, 5vw, 3rem);
+  }
+  .figure { background: var(--surface); padding: 1.15rem 1.25rem; }
+  .figure dt {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.5rem;
+  }
+  .figure dd {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .figure dd small {
+    display: block;
+    font-family: var(--body);
+    font-weight: 400;
+    font-size: 0.82rem;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+    margin-top: 0.2rem;
+  }
+
+  /* ── sections ─────────────────────────────────────────────── */
+  section { padding-block: clamp(3rem, 7vw, 5rem); border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: 0; }
+
+  .sec-head { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: baseline; margin-bottom: 2rem; }
+  .sec-tag {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--uv);
+    padding: 0.28rem 0.55rem;
+    border: 1px solid currentColor;
+    white-space: nowrap;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3.6vw, 2.2rem);
+    letter-spacing: -0.028em;
+    line-height: 1.12;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.55rem;
+  }
+  p { max-width: var(--measure); margin: 0 0 1rem; text-wrap: pretty; }
+  p:last-child { margin-bottom: 0; }
+  .lede { font-size: 1.08rem; color: var(--ink-soft); }
+  code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); }
+
+  /* ── exploded elevation ───────────────────────────────────── */
+  .elevation { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1rem; }
+  .layer-row {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2.5vw, 1.75rem);
+    min-height: 96px;
+  }
+  .layer-row > .note { flex: 1 1 0; min-width: 0; }
+  .note {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 36ch;
+  }
+  .note.left { margin-left: auto; }
+  .note b { display: block; color: var(--ink); font-weight: 700; letter-spacing: 0.04em; }
+  .note.left { text-align: right; }
+  .note .lead { display: block; height: 1px; background: var(--rule); margin-top: 0.4rem; }
+
+  .part {
+    flex: 0 0 clamp(180px, 34vw, 290px);
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    position: relative;
+  }
+  .part.ring {
+    height: 30px;
+    border-radius: 999px 999px 0 0;
+    border-color: var(--uv);
+    background: var(--uv-wash);
+    color: var(--uv);
+    gap: 0.6rem;
+  }
+  .part.lid { height: 74px; flex-direction: column; gap: 0.3rem; padding: 0.5rem; }
+  .chips { display: flex; gap: 4px; width: 100%; }
+  .chip {
+    flex: 1;
+    border: 1px solid var(--rule);
+    background: var(--surface-2);
+    font-size: 0.55rem;
+    letter-spacing: 0.04em;
+    padding: 0.28rem 0.1rem;
+    border-radius: 2px;
+  }
+  .part.halo {
+    height: 16px;
+    background: linear-gradient(90deg, transparent, var(--fresh), transparent);
+    border: 0;
+    opacity: 0.55;
+  }
+  .part.gasket { height: 12px; border-style: dashed; background: var(--surface-2); }
+  .part.glass {
+    height: clamp(120px, 24vw, 170px);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--glass) 55%, transparent), transparent 62%);
+    border-color: var(--glass);
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+  }
+  .part.rail { height: 22px; background: var(--surface-2); }
+  .pins { position: absolute; bottom: -5px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; }
+  .pins i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink-faint); display: block; }
+
+  @media (max-width: 620px) {
+    .layer-row { flex-direction: column; align-items: stretch; gap: 0.3rem; }
+    .part { flex-basis: auto; }
+    .note.left { text-align: left; margin-left: 0; max-width: none; }
+    .layer-row { min-height: 0; }
+    .note .lead { display: none; }
+    .elevation { gap: 1.1rem; }
+  }
+
+  /* ── interface panels ─────────────────────────────────────── */
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(1.5rem, 4vw, 2.75rem);
+    align-items: start;
+  }
+
+  .epaper {
+    background: var(--surface-2);
+    border: 1px solid var(--rule);
+    padding: 1.1rem 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    max-width: 340px;
+  }
+  .epaper .title {
+    font-size: 0.66rem; letter-spacing: 0.2em; color: var(--ink-faint);
+    padding-bottom: 0.7rem; margin-bottom: 0.7rem; border-bottom: 1px solid var(--rule);
+  }
+  .epaper ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  .epaper li { display: flex; align-items: center; gap: 0.6rem; font-variant-numeric: tabular-nums; }
+  .epaper li span:last-child { margin-left: auto; color: var(--ink-soft); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .epaper .foot {
+    margin-top: 0.9rem; padding-top: 0.7rem; border-top: 1px solid var(--rule);
+    font-size: 0.68rem; color: var(--ink-faint); display: flex; justify-content: space-between;
+  }
+
+  .states { display: flex; flex-direction: column; gap: 0.1rem; }
+  .state {
+    display: grid;
+    grid-template-columns: 14px 6.5rem 1fr;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.62rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .state:last-child { border-bottom: 0; }
+  .state .name { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; }
+  .state .what { font-size: 0.92rem; color: var(--ink-soft); }
+  .swatch { width: 14px; height: 14px; border-radius: 50%; }
+
+  .dial {
+    display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem;
+  }
+  .prog {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid var(--rule); background: var(--surface);
+    padding: 0.45rem 0.7rem; display: flex; align-items: center; gap: 0.4rem;
+  }
+  .prog .glyph { font-size: 0.95rem; }
+  .prog.on { border-color: var(--uv); color: var(--uv); background: var(--uv-wash); }
+
+  /* ── charts ───────────────────────────────────────────────── */
+  .chart { background: var(--surface); border: 1px solid var(--rule); padding: 1.1rem; }
+  .chart figcaption {
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.11em;
+    text-transform: uppercase; color: var(--ink-faint); margin-bottom: 0.85rem;
+  }
+  .chart svg { width: 100%; height: auto; display: block; }
+  .chart .takeaway {
+    font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.9rem;
+    padding-top: 0.85rem; border-top: 1px solid var(--rule); max-width: none;
+  }
+  .key { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 0.7rem; font-family: var(--mono); font-size: 0.67rem; letter-spacing: 0.06em; }
+  .key span { display: flex; align-items: center; gap: 0.4rem; color: var(--ink-soft); }
+  .key i { width: 15px; height: 2px; display: block; }
+
+  /* ── table ────────────────────────────────────────────────── */
+  .scroller { overflow-x: auto; margin-top: 1rem; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.13em;
+    text-transform: uppercase; color: var(--ink-faint); font-weight: 400;
+    border-bottom-color: var(--ink-faint);
+  }
+  td.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td.name { font-family: var(--display); font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+
+  /* ── decision callout ─────────────────────────────────────── */
+  .decision {
+    border: 1px solid var(--uv);
+    background: var(--uv-wash);
+    padding: clamp(1.25rem, 3.5vw, 2rem);
+    margin-top: 1.5rem;
+  }
+  .decision h3 { color: var(--uv); }
+  .decision ol { margin: 1rem 0 0; padding-left: 1.2rem; font-family: var(--mono); font-size: 0.78rem; line-height: 1.75; color: var(--ink-soft); }
+  .decision ol b { color: var(--ink); }
+
+  footer {
+    padding-block: 2.5rem 4rem;
+    font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em;
+    color: var(--ink-faint); line-height: 1.7;
+  }
+  footer a { color: var(--uv); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .part.halo { animation: breathe 5s ease-in-out infinite; }
+  }
+  @keyframes breathe { 0%, 100% { opacity: 0.28; } 50% { opacity: 0.62; } }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Konseptdesign · v0.9 · juli 2026</p>
+    <h1>SVALE<span class="uv">.</span></h1>
+    <p class="thesis">
+      Modulært bevaringssystem for hjemmekjøkkenet. Ikke et lite kjøleskap — et sett
+      forseglede pods som lar maten bygge sin egen atmosfære, og som bruker strøm bare
+      der det faktisk betyr noe.
+    </p>
+
+    <dl class="figures">
+      <div class="figure">
+        <dt>Holdbarhet</dt>
+        <dd>3–4×<small>bladgrønt, bær, urter</small></dd>
+      </div>
+      <div class="figure">
+        <dt>Systemforbruk</dt>
+        <dd>3–5 W<small>26–44 kWh i året</small></dd>
+      </div>
+      <div class="figure">
+        <dt>Grønt-pod</dt>
+        <dd>12 mW<small>ingen kjøling, ingen pumpe</small></dd>
+      </div>
+      <div class="figure">
+        <dt>Startpakke</dt>
+        <dd>1 990 kr<small>nedbetalt på 9–14 mnd</small></dd>
+      </div>
+    </dl>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag">Pod · snitt</span>
+      <h2>Alt elektrisk sitter i lokket. Alt som møter maten er glass og silikon.</h2>
+    </div>
+    <p class="lede">
+      Én lokk-modul passer på tre glasshøyder. Vil du bytte batteri, skru av seks skruer.
+      Vil du vaske, sett glasset i oppvaskmaskinen. Er batteriet tomt, har du fortsatt
+      en meget god lufttett boks.
+    </p>
+
+    <div class="elevation">
+      <div class="layer-row">
+        <p class="note left">
+          <b>Programring</b>
+          Mekanisk, med følbare hakk. Å vri den er samtidig valg av program,
+          tetting av pakningen og start av syklusen.
+          <span class="lead"></span>
+        </p>
+        <div class="part ring"><span>🌿</span><span>🍓</span><span>🍞</span><span>🥩</span><span>🍲</span></div>
+        <p class="note"></p>
+      </div>
+
+      <div class="layer-row">
+        <p class="note left"></p>
+        <div class="part lid">
+          <span>Lokk-modul · 22 mm</span>
+          <div class="chips">
+            <span class="chip">PCO<br>TiO₂ + UV-A</span>
+            <span class="chip">Membran<br>EMAP</span>
+            <span class="chip">Sensor<br>CO₂ · VOC</span>
+          </div>
+        </div>
+        <p class="note">
+          <b>365 nm · 0,4 W · 2 min / 2 t</b>
+          Fotokatalysen oksiderer etylen til CO₂ og vann og regenererer seg selv.
+          Ingen forbruksvare. Snittforbruk 9 mW.
+          <span class="lead"></span>
+        </p>
+      </div>
+
+      <div class="layer-row">
+        <p class="note left">
+          <b>Halo-ring</b>
+          Indirekte lys ned langs glasset. Mørk i normaltilstand — lyser når
+          noen nærmer seg.
+          <span class="lead"></span>
+        </p>
+        <div class="part halo"></div>
+        <p class="note"></p>
+      </div>
+
+      <div class="layer-row">
+        <p class="note left"></p>
+        <div class="part gasket">Pakning · platinaherdet silikon</div>
+        <p class="note">
+          <b>Avtakbar</b>
+          Matgodkjent etter LFGB, ozonbestandig, kan tas helt av for rengjøring.
+          <span class="lead"></span>
+        </p>
+      </div>
+
+      <div class="layer-row">
+        <p class="note left">
+          <b>200 × 140 mm</b>
+          Tre pods ved siden av hverandre på en 60 cm kjøleskapshylle.
+          Høydene 90 / 140 / 200 mm stables.
+          <span class="lead"></span>
+        </p>
+        <div class="part glass">
+          Borosilikatglass · 3,8 L
+          <span class="pins"><i></i><i></i><i></i><i></i></span>
+        </div>
+        <p class="note"></p>
+      </div>
+
+      <div class="layer-row">
+        <p class="note left"></p>
+        <div class="part rail">Skinne · strømførende hyllematte, 5 mm</div>
+        <p class="note">
+          <b>Kontaktstrøm</b>
+          Mates av en 0,3 mm flat kabel som går under dørpakningen uten å bryte
+          tetningen. Løftes poden ut, går den på eget batteri i ti timer.
+          <span class="lead"></span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag">Grensesnitt</span>
+      <h2>Hele betjeningen er å lukke lokket og vri ringen.</h2>
+    </div>
+
+    <div class="cols">
+      <div>
+        <h3>Programring</h3>
+        <p>
+          Fem programmer, valgt på form og posisjon — ikke på farge. Ringen har hakk, så
+          valget kan gjøres med våte hender og uten å se ned.
+        </p>
+        <div class="dial">
+          <span class="prog on"><span class="glyph">🌿</span>Blad</span>
+          <span class="prog"><span class="glyph">🍓</span>Bær</span>
+          <span class="prog"><span class="glyph">🍞</span>Brød</span>
+          <span class="prog"><span class="glyph">🥩</span>Protein</span>
+          <span class="prog"><span class="glyph">🍲</span>Rest</span>
+        </div>
+
+        <h3 style="margin-top:2rem">Halo-ringens fire tilstander</h3>
+        <div class="states">
+          <div class="state">
+            <span class="swatch" style="background:var(--ink-faint)"></span>
+            <span class="name">Hvit</span>
+            <span class="what">Programmet kjører. Puster svakt, 0,2 Hz.</span>
+          </div>
+          <div class="state">
+            <span class="swatch" style="background:var(--fresh)"></span>
+            <span class="name">Grønn</span>
+            <span class="what">Fersk, god margin. Slukker etter 30 s.</span>
+          </div>
+          <div class="state">
+            <span class="swatch" style="background:var(--soon)"></span>
+            <span class="name">Gul</span>
+            <span class="what">Under 30 % av livet igjen. Spis snart.</span>
+          </div>
+          <div class="state">
+            <span class="swatch" style="background:var(--now)"></span>
+            <span class="name">Rød</span>
+            <span class="what">Spis i dag, eller sjekk. Blinker 0,5 Hz — tilstanden skilles på puls, ikke bare farge.</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>Kjernen</h3>
+        <p>
+          E-papir, fordi det bruker null strøm mellom oppdateringer, er lesbart på skrå fra
+          kjøkkenbordet og ikke ser ut som enda en telefon. Aldri mer enn tre linjer.
+        </p>
+        <div class="epaper">
+          <div class="title">SPIS FØRST</div>
+          <ul>
+            <li><span class="dot" style="background:var(--now)"></span><span>Bringebær</span><span>i dag</span></li>
+            <li><span class="dot" style="background:var(--soon)"></span><span>Kyllingfilet</span><span>i morgen</span></li>
+            <li><span class="dot" style="background:var(--fresh)"></span><span>Spinat</span><span>3 dager</span></li>
+          </ul>
+          <div class="foot"><span>5 pods · alt vel</span><span>⌂</span></div>
+        </div>
+        <p style="margin-top:1rem; font-size:0.9rem; color:var(--ink-soft)">
+          Appen varsler maks én gang i døgnet, klokka 16 og ikke klokka 23. Et system som
+          maser blir slått av, og et system som er slått av redder ingen mat.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag">Kinetikk</span>
+      <h2>To kurver som avgjorde designet.</h2>
+    </div>
+    <p class="lede">
+      Begge er tegnet fra den samme modellen som ligger i <code>docs/svale/model/</code>.
+      Kjør <code>node docs/svale/model/demo.js</code> for å reprodusere tallene.
+    </p>
+
+    <div class="cols" style="margin-top:1.5rem">
+      <figure class="chart" style="margin:0">
+        <figcaption>Respirasjon mot oksygennivå</figcaption>
+        <svg id="atmo" viewBox="0 0 420 260" role="img"
+             aria-label="Relativ respirasjonsrate faller med synkende oksygennivå, og faller ytterligere når CO2 økes til 10 prosent."></svg>
+        <div class="key">
+          <span><i style="background:var(--ink-faint)"></i>0,04 % CO₂</span>
+          <span><i style="background:var(--uv)"></i>10 % CO₂</span>
+          <span><i style="background:var(--now); height:11px; opacity:0.35"></i>anaerob sone</span>
+        </div>
+        <p class="takeaway">
+          5 % O₂ med 10 % CO₂ gir 39 % lavere respirasjon. Under 2 % O₂ går vevet over
+          til gjæring — derfor er den grensen låst i fastvaren, ikke en innstilling.
+        </p>
+      </figure>
+
+      <figure class="chart" style="margin:0">
+        <figcaption>Brød: mugg mot staling</figcaption>
+        <svg id="bread" viewBox="0 0 420 260" role="img"
+             aria-label="Muggfri tid stiger når temperaturen synker, mens stalingsgrensen har et minimum ved fire grader. Med etanol-emitter løftes muggkurven over stalingskurven overalt."></svg>
+        <div class="key">
+          <span><i style="background:var(--ink-faint)"></i>mugg, ubehandlet</span>
+          <span><i style="background:var(--uv)"></i>mugg, med emitter</span>
+          <span><i style="background:var(--soon)"></i>staling</span>
+        </div>
+        <p class="takeaway">
+          Kjøleskapet stopper muggen og fremskynder stalingen — feil bytte. Og så snart
+          muggen er kontrollert, binder stalingen på dag 6. Mer CO₂ etter det punktet
+          kjøper null ekstra spiselige dager.
+        </p>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag">Familie</span>
+      <h2>Fem pods, ett lokkgrensesnitt, ett fotavtrykk.</h2>
+    </div>
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr>
+            <th>Pod</th><th>Volum</th><th>Plassering</th><th>Nøkkelteknologi</th>
+            <th>Snitteffekt</th><th>Pris</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">Grønt</td><td class="num">3,8 L</td><td>Kjøleskap</td><td>EMAP-membran, fotokatalyse, RF-buffer</td><td class="num">12 mW</td><td class="num">590 kr</td></tr>
+          <tr><td class="name">Bær</td><td class="num">2,2 L</td><td>Kjøleskap</td><td>Antikondens-varmetråd, UV-C, høy RF</td><td class="num">45 mW</td><td class="num">690 kr</td></tr>
+          <tr><td class="name">Bakst</td><td class="num">5,6 L</td><td>Benk</td><td>Forsegling, RF-buffer, etanol eller CO₂</td><td class="num">10 mW</td><td class="num">490 kr</td></tr>
+          <tr><td class="name">Protein</td><td class="num">2,2 L</td><td>Kjøleskap</td><td>Mildt vakuum, 400 mbar, temperatursperre</td><td class="num">30 mW</td><td class="num">690 kr</td></tr>
+          <tr><td class="name">Sval</td><td class="num">5,6 L</td><td>Benk</td><td>Vakuumisolasjon, Peltier, 12–14 °C</td><td class="num">2–4 W</td><td class="num">1 290 kr</td></tr>
+          <tr><td class="name">Kjerne</td><td class="num">—</td><td>Benk</td><td>Hub, e-papir, ladedokk</td><td class="num">0,3 W</td><td class="num">790 kr</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:1.25rem; color:var(--ink-soft)">
+      Sval-poden er den eneste som bruker strøm av betydning, og den fyller den ene sonen
+      norske kjøkken mangler helt: 12–14 °C, der tomat, agurk, avokado, sitrus og basilikum
+      hører hjemme. Under 12 °C får de kuldeskade; på benken modner de for fort.
+    </p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-tag">Beslutning</span>
+      <h2>Ozon virker. Det skal likevel aldri ut i kjøkkenluften.</h2>
+    </div>
+    <p>
+      Ved 1–2 ppm i ti minutter reduserer ozon overflatekimtallet med 1–2 log₁₀ og forlenger
+      lagfasen merkbart for bær og bladgrønt. Men konsentrasjonene som virker på mat ligger
+      over det som er trygt å puste inn — arbeidsmiljøgrensene ligger rundt 0,1 ppm som
+      åttetimers snitt. Ozon gir dessuten rustflekker på salat og groper på bær, og bryter
+      ned silikonpakninger.
+    </p>
+
+    <div class="decision">
+      <h3>Innelukket drift med sensorverifisert sperre</h3>
+      <p style="color:var(--ink-soft)">
+        Ozon tilbys som tilvalg, aldri som standard, og bare i en syklus der lokket er
+        mekanisk låst. Sperren er en fysisk låsepinne som holdes av strømmen fra
+        sensorkretsen — ikke en programvarekontroll som kan omgås.
+      </p>
+      <ol>
+        <li><b>Lokket låses.</b> Poden er nå et lukket system.</li>
+        <li><b>1–2 ppm O₃ i ti minutter</b> ved over 90 % relativ fuktighet.</li>
+        <li><b>MnO₂-katalysatoren destruerer ozonet</b> tilbake til O₂. Fem minutter.</li>
+        <li><b>Sensoren må lese under 0,05 ppm</b> tre ganger på rad.</li>
+        <li><b>Først da frigjøres lokket.</b> Feiler målingen, forblir det låst og ringen lyser rødt.</li>
+      </ol>
+    </div>
+
+    <p style="margin-top:1.5rem">
+      Standardvalget er likevel ikke ozon, men en 275 nm UV-C-LED som pulser inne i en
+      lystett pod: ingen kjemi, ingen rest, ingen forbruksvare. Begrensningen er at UV-C
+      bare virker på det den ser. Det er en ærlig begrensning, og for de fleste
+      husholdninger et bedre bytte.
+    </p>
+  </section>
+
+  <footer>
+    Konseptdokument, ikke en validert produktspesifikasjon. Alle holdbarhetstall er
+    modellestimater kalibrert mot publisert litteratur om MA- og kjølelagring, og krever
+    uavhengig validering før de brukes som produktpåstander.<br><br>
+    Kilder: UNEP Food Waste Index Report 2024 · Matvett og NORSUS, Matsvinn i norske
+    husholdninger (OR.28.24) · Peppelenbos &amp; van 't Leven 1996 ·
+    Kader, Postharvest Technology of Horticultural Crops, UC Davis.
+  </footer>
+
+</div>
+
+<script>
+  // Begge diagrammene tegnes fra de samme formlene som docs/svale/model/kinetics.js,
+  // slik at figurene ikke kan komme i utakt med modellen.
+  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const el = (name, attrs) => {
+    const n = document.createElementNS(NS, name);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  };
+
+  function frame(svg, { x0, y0, x1, y1, xTicks, yTicks, xLabel, yLabel, fmtX, fmtY }) {
+    svg.appendChild(el('line', { x1: x0, y1: y1, x2: x1, y2: y1, stroke: css('--rule'), 'stroke-width': 1 }));
+    svg.appendChild(el('line', { x1: x0, y1: y0, x2: x0, y2: y1, stroke: css('--rule'), 'stroke-width': 1 }));
+
+    for (const t of xTicks) {
+      const px = t.px;
+      const g = el('line', { x1: px, y1: y0, x2: px, y2: y1, stroke: css('--rule'), 'stroke-width': 1, opacity: 0.45 });
+      svg.appendChild(g);
+      const lab = el('text', { x: px, y: y1 + 16, 'text-anchor': 'middle', fill: css('--ink-faint'),
+        'font-size': 10, 'font-family': css('--mono') });
+      lab.textContent = fmtX(t.v);
+      svg.appendChild(lab);
+    }
+    for (const t of yTicks) {
+      const py = t.py;
+      svg.appendChild(el('line', { x1: x0, y1: py, x2: x1, y2: py, stroke: css('--rule'), 'stroke-width': 1, opacity: 0.45 }));
+      const lab = el('text', { x: x0 - 8, y: py + 3.5, 'text-anchor': 'end', fill: css('--ink-faint'),
+        'font-size': 10, 'font-family': css('--mono') });
+      lab.textContent = fmtY(t.v);
+      svg.appendChild(lab);
+    }
+    const xl = el('text', { x: (x0 + x1) / 2, y: y1 + 34, 'text-anchor': 'middle', fill: css('--ink-faint'),
+      'font-size': 9.5, 'font-family': css('--mono'), 'letter-spacing': '0.1em' });
+    xl.textContent = xLabel;
+    svg.appendChild(xl);
+    const yl = el('text', { x: 12, y: (y0 + y1) / 2, 'text-anchor': 'middle', fill: css('--ink-faint'),
+      'font-size': 9.5, 'font-family': css('--mono'), 'letter-spacing': '0.1em',
+      transform: `rotate(-90 12 ${(y0 + y1) / 2})` });
+    yl.textContent = yLabel;
+    svg.appendChild(yl);
+  }
+
+  const path = (pts) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+
+  function draw() {
+    // ── Respirasjon mot O2, Michaelis-Menten med kompetitiv CO2-hemming ──
+    const atmo = document.getElementById('atmo');
+    atmo.textContent = '';
+    const A = { x0: 44, y0: 14, x1: 404, y1: 214 };
+    const km = 2, ki = 10;
+    const rr = (o2, co2) => o2 / (km * (1 + co2 / ki) + o2);
+    const ref = rr(20.9, 0.04);
+    const ax = (o2) => A.x0 + (o2 / 21) * (A.x1 - A.x0);
+    const ay = (f) => A.y1 - f * (A.y1 - A.y0);
+
+    frame(atmo, {
+      ...A,
+      xTicks: [0, 5, 10, 15, 20].map((v) => ({ v, px: ax(v) })),
+      yTicks: [0, 0.25, 0.5, 0.75, 1].map((v) => ({ v, py: ay(v) })),
+      xLabel: 'OKSYGEN, %', yLabel: 'RELATIV RATE',
+      fmtX: (v) => v, fmtY: (v) => v.toFixed(2)
+    });
+
+    // Anaerob sone under 2 % O2
+    atmo.appendChild(el('rect', { x: A.x0, y: A.y0, width: ax(2) - A.x0, height: A.y1 - A.y0,
+      fill: css('--now'), opacity: 0.09 }));
+    const warn = el('text', { x: ax(2) + 6, y: A.y0 + 22, fill: css('--now'),
+      'font-size': 9.5, 'font-family': css('--mono'), 'letter-spacing': '0.08em' });
+    warn.textContent = 'ANAEROB GJÆRING';
+    atmo.appendChild(warn);
+
+    for (const [co2, color, w] of [[0.04, css('--ink-faint'), 1.6], [10, css('--uv'), 2.4]]) {
+      const pts = [];
+      for (let o2 = 0; o2 <= 21; o2 += 0.25) pts.push([ax(o2), ay(rr(o2, co2) / ref)]);
+      atmo.appendChild(el('path', { d: path(pts), fill: 'none', stroke: color, 'stroke-width': w,
+        'stroke-linejoin': 'round' }));
+    }
+
+    // Driftspunktet i Grønt-poden
+    const opX = ax(5), opY = ay(rr(5, 10) / ref);
+    atmo.appendChild(el('circle', { cx: opX, cy: opY, r: 4.5, fill: css('--uv') }));
+    atmo.appendChild(el('circle', { cx: opX, cy: opY, r: 9, fill: 'none', stroke: css('--uv'),
+      'stroke-width': 1, opacity: 0.45 }));
+    const opLab = el('text', { x: opX + 14, y: opY + 4, fill: css('--uv'),
+      'font-size': 10, 'font-family': css('--mono'), 'letter-spacing': '0.06em' });
+    opLab.textContent = 'GRØNT-POD · 0,61';
+    atmo.appendChild(opLab);
+
+    // ── Brød: muggfri tid mot stalingsgrense ──
+    const bread = document.getElementById('bread');
+    bread.textContent = '';
+    const B = { x0: 44, y0: 14, x1: 404, y1: 214 };
+    const T0 = -5, T1 = 25, D1 = 20;
+    const bx = (t) => B.x0 + ((t - T0) / (T1 - T0)) * (B.x1 - B.x0);
+    const by = (d) => B.y1 - (d / D1) * (B.y1 - B.y0);
+
+    // Muggkurven stiger langt over aksen ved lave temperaturer. La den gå ut av
+    // bildet i stedet for å flate ut på taket, som ville lest som en platåeffekt.
+    const defs = el('defs', {});
+    const clip = el('clipPath', { id: 'breadClip' });
+    clip.appendChild(el('rect', { x: B.x0, y: B.y0, width: B.x1 - B.x0, height: B.y1 - B.y0 }));
+    defs.appendChild(clip);
+    bread.appendChild(defs);
+
+    const mold = (t, emitter) => 4.0 / (Math.pow(2.2, (t - 20) / 10) * (emitter ? 0.35 : 1) * 0.85);
+    const staling = (t) => 3.0 / Math.exp(-Math.pow(t - 4, 2) / (2 * 14 * 14));
+
+    frame(bread, {
+      ...B,
+      xTicks: [-5, 0, 5, 10, 15, 20, 25].map((v) => ({ v, px: bx(v) })),
+      yTicks: [0, 5, 10, 15, 20].map((v) => ({ v, py: by(v) })),
+      xLabel: 'TEMPERATUR, °C', yLabel: 'DAGER',
+      fmtX: (v) => v, fmtY: (v) => v
+    });
+
+    for (const [fn, color, w] of [
+      [(t) => mold(t, false), css('--ink-faint'), 1.6],
+      [(t) => mold(t, true), css('--uv'), 2.4],
+      [staling, css('--soon'), 2.4]
+    ]) {
+      const pts = [];
+      for (let t = T0; t <= T1; t += 0.25) pts.push([bx(t), by(fn(t))]);
+      bread.appendChild(el('path', { d: path(pts), fill: 'none', stroke: color, 'stroke-width': w,
+        'stroke-linejoin': 'round', 'clip-path': 'url(#breadClip)' }));
+    }
+
+    // De to driftspunktene som avgjorde plasseringen av Bakst-poden
+    for (const [t, label, anchor] of [[4, 'KJØLESKAP', 'start'], [21, 'BAKST-POD', 'end']]) {
+      bread.appendChild(el('line', { x1: bx(t), y1: B.y0, x2: bx(t), y2: B.y1,
+        stroke: css('--ink-faint'), 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.7 }));
+      const lab = el('text', { x: bx(t) + (anchor === 'start' ? 6 : -6), y: B.y0 + 11,
+        'text-anchor': anchor, fill: css('--ink-faint'),
+        'font-size': 9.5, 'font-family': css('--mono'), 'letter-spacing': '0.08em' });
+      lab.textContent = label;
+      bread.appendChild(lab);
+      bread.appendChild(el('circle', { cx: bx(t), cy: by(staling(t)), r: 4, fill: css('--soon') }));
+    }
+  }
+
+  draw();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  new MutationObserver(draw).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme']
+  });
+</script>
