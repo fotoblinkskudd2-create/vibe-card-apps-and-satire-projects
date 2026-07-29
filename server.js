@@ -1,13 +1,18 @@
 import express from 'express';
 import cors from 'cors';
 import { fetchFromMultipleSystems, generateCard } from './lib/cardGenerator.js';
+import { createHermesRouter } from './hermes/server.js';
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
+
+// HERMES multi-agent-system: API på /api/hermes, dashbord på /hermes
+app.use('/api/hermes', createHermesRouter());
+app.get('/hermes', (req, res) => res.sendFile('hermes.html', { root: 'public' }));
 
 // Health check
 app.get('/api/health', (req, res) => {

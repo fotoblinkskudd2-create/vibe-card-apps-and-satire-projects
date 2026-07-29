@@ -12,3 +12,6 @@ npm-debug.log*
 dist/
 build/
 coverage/
+
+# HERMES-sykluser er reproduserbare fra (dato, seed) — genereres, ikke versjoneres
+output/

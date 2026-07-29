@@ -1,6 +1,40 @@
 # 🎴 Vibe Card Apps & Satire Projects
 
-**Multi-System Input Fetcher for Satirical Card Generation**
+Dette repoet inneholder to systemer:
+
+| System | Hva det er | Dokumentasjon |
+|---|---|---|
+| 🜁 **HERMES** | Autonomt multi-agent-system: én Master Agent koordinerer 12 spesialiserte agenter for forskning, produktutvikling, kreativ produksjon og daglig prioritering | [hermes/README.md](hermes/README.md) |
+| 🎴 **Vibe Card** | Multi-system input fetcher som genererer satiriske kort | nedenfor |
+
+```bash
+npm install
+npm run hermes     # kjør en full HERMES-syklus (~8 s, ~900 elementer)
+npm run dev        # server: kort på /, HERMES-dashbord på /hermes
+npm test           # 38 tester
+```
+
+---
+
+# 🜁 HERMES — Master Multi-Agent System
+
+Én Master Agent planlegger dagens arbeid, deler oppgaver mellom 12 agenter som
+kjører parallelt i bølger, fjerner duplikater, rangerer resultatene og leverer
+dashboard, prioriteringsliste, to-do, KPI og neste handling.
+
+**Daglig leveranse:** 100 forskningsfunn · 100 GitHub-prosjekter · 20 MVP-forslag
+· 100 sangkonsepter · 100 tekstutkast · 100 bildeprompter · 100 videokonsepter
+· 100 produktideer · 50 daglige oppgaver · topp 10 prioriteringer · handlingsplan.
+
+Systemet itererer til kvaliteten slutter å øke, ikke et fast antall runder, og
+beholder de beste 10 % i hvert spor. Samme dato og seed gir identisk resultat.
+Det kjører uten API-nøkkel; med `ANTHROPIC_API_KEY` beriker en modell resultatene.
+
+Se [hermes/README.md](hermes/README.md) for arkitektur, scoringsmodell, CLI og API.
+
+---
+
+# 🎴 Vibe Card — Multi-System Input Fetcher
 
 Generate hilarious, satirical cards by combining data from four different mock systems: Weather, News, Crypto, and Jokes.
 
@@ -131,15 +165,25 @@ Health check endpoint.
 ### Project Structure
 ```
 vibe-card-apps-and-satire-projects/
-├── server.js                    # Main server
+├── server.js                    # Express: Vibe Card + HERMES-router
+├── hermes/                      # HERMES multi-agent-system (se hermes/README.md)
+│   ├── index.js                 # CLI
+│   ├── master.js                # Master Agent
+│   ├── registry.js              # Agentregister og bølgeberegning
+│   ├── agents/                  # De 12 agentene
+│   ├── core/                    # RNG, dedupe, scoring, iterasjon, lagring
+│   ├── data/                    # Korpus
+│   └── reports/                 # Daglig og ukentlig rapport
 ├── lib/
 │   ├── cardGenerator.js        # Card generation logic
 │   ├── systemFetchers.js       # System fetch functions
 │   └── databases.js            # Mock data
 ├── public/
-│   ├── index.html              # Frontend
+│   ├── index.html              # Vibe Card-frontend
+│   ├── hermes.html             # HERMES-dashbord
 │   ├── style.css               # Styling
 │   └── app.js                  # Client logic
+├── tests/hermes.test.js
 ├── package.json
 └── README.md
 ```
