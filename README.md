@@ -1,5 +1,24 @@
 # 🎴 Vibe Card Apps & Satire Projects
 
+## 🦉 Nytt: `app/` — vibeduo
+
+Lim inn hva som helst, få en Duolingo tilbake. En React-prototype som tar inn det
+du skriver, undertekster fra film (`.srt`/`.vtt`) eller en ordliste, og bygger et
+komplett kurs: leksjonssti, seks øvingstyper, hjerter, XP, combo og spaced
+repetition. Kjører helt lokalt i nettleseren.
+
+```bash
+npm run app:install   # engangsinstall av app/
+npm run app           # http://localhost:5173
+npm test              # tester utvinningsmotoren
+npm run build         # bygger til public/vibeduo, serveres på :3000/vibeduo/
+```
+
+Se [`app/README.md`](app/README.md) for hvordan utvinningen og repetisjons-
+planleggeren virker.
+
+---
+
 **Multi-System Input Fetcher for Satirical Card Generation**
 
 Generate hilarious, satirical cards by combining data from four different mock systems: Weather, News, Crypto, and Jokes.

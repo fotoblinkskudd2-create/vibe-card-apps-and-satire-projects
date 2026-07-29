@@ -1,0 +1,21 @@
+{
+  "name": "vibeduo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Lim inn tekst, undertekster eller ordlister — få en Duolingo-lærebok med spaced repetition",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "vite": "^8.0.0"
+  }
+}

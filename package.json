@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "build": "echo 'Build complete'",
-    "test": "echo 'No tests yet'"
+    "build": "npm --prefix app run build",
+    "test": "npm --prefix app test",
+    "app": "npm --prefix app run dev",
+    "app:install": "npm --prefix app install"
   },
   "dependencies": {
     "express": "^4.18.2",
